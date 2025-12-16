@@ -1,0 +1,7 @@
+- Redes sociales
+- Correo
+- Numero de telefono
+- Nombre de contacto (si es que hay)
+- QR de Bio y Review
+- Formulario de Review
+- Link de Review al presionar 5 estrellas

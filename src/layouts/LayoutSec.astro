@@ -1,0 +1,72 @@
+---
+// Imports optimizados - solo lo esencial al inicio
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang='en' class="overflow-x-hidden">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Preconnect para DNS lookup temprano -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <meta name="generator" content={Astro.generator} />
+    <title>Kairo Signs | Custom Signage | Branding - Kairo Signs</title>
+    <meta
+      name="description"
+      content="Kairo Sign transforms your brand with custom signage. Discover all the services we offer to help your company stand out and attract more customers."
+    />
+    <!-- SEO additions -->
+    <meta
+      name="keywords"
+      content="Kairo Signs, custom signage, branding, business signs, storefront signs, indoor signs, outdoor signs, vehicle wraps, sign design, sign installation, sign maintenance"
+    />
+    <meta name="author" content="Kairo Signs" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://kairosigns.com/" />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kairo Signs | Custom Signage | Branding - Kairo Signs" />
+    <meta
+      property="og:description"
+      content="Kairo Sign transforms your brand with custom signage. Discover all the services we offer to help your company stand out and attract more customers."
+    />
+    <meta property="og:url" content="https://kairosigns.com/" />
+    <meta property="og:image" content="/images/fondo.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@KairoSigns" />
+    <meta name="twitter:title" content="Kairo Signs | Custom Signage | Branding - Kairo Signs" />
+    <meta
+      name="twitter:description"
+      content="Kairo Sign transforms your brand with custom signage. Discover all the services we offer to help your company stand out and attract more customers."
+    />
+    <meta name="twitter:image" content="/images/fondo.png" />
+
+    <!-- JSON-LD Organization -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Kairo Signs",
+        "url": "https://kairosigns.com/",
+        "logo": "https://kairosigns.com/favicon.svg"
+      }
+    </script>
+  </head>
+  <body
+    class="font-family antialiased overflow-x-hidden bg-white flex flex-col justify-center items-center w-screen"
+  >
+    <main class="flex flex-col w-full items-center h-full">
+      <slot />
+    </main>
+  </body>
+</html>

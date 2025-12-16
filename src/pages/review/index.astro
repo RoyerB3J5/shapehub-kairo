@@ -1,0 +1,98 @@
+---
+import Starts from '../../components/Starts';
+import LayoutSec from '../../layouts/LayoutSec.astro';
+---
+
+<LayoutSec>
+  <img
+    src="/images/share-dark.svg"
+    alt="Compartir"
+    class="absolute top-6 right-6  w-6 h-6 cursor-pointer share-btn"
+  />
+  <section class="w-full flex flex-col justify-center items-center h-full">
+    <div
+      class="w-full flex flex-col justify-center items-center gap-5 min-h-[80vh] px-6 py-8"
+    >
+      <div class="w-full flex flex-col justify-center items-center gap-1">
+        <a
+          href="https://kairosigns.com/"
+          aria-label="Ir a la página principal"
+          title="Kairo Signs - Custom Signage"
+        >
+          <img
+            src="/images/Logo.png"
+            alt="Logo de Kairo Signs"
+            width="99"
+            height="99"
+            class="cursor-pointer w-[99px] h-auto"
+          />
+        </a>
+        <h1 class="text-[22px] leading-[175%] font-bold ">@KairoSigns</h1>
+        <div class="flex flex-col justify-center items-center">
+          <p class="text-[12px] leading-[130%] max-w-[320px] text-center text-black font-medium font-helveltica">
+            We hope you liked the experience with our product. Your feedback means a world to us. Tap on the option that reflects our service quality.
+          </p>
+        </div>
+      </div>
+      <Starts client:idle />
+    </div>
+
+    <section
+      class="flex flex-col justify-center items-center gap-3 w-full pt-[70px] bottom-5 relative"
+    >
+      <div class="flex flex-col justify-center items-center gap-[9px]">
+        <p class="font-helveltica text-[14px] font-normal leading-[140%] text-black">
+          Powered by
+        </p>
+        <a href="
+          https://inkshapegroup.com
+          ">
+          <img
+            src="/images/footer.png"
+            alt="Imagen del Footer"
+            width="117"
+            height="30"
+            class="w-[117px] h-[30px] cursor-pointer"
+          />
+        </a>
+      </div>
+    </section>
+  </section>
+</LayoutSec>
+<script is:inline>
+  const shareButtons = document.querySelectorAll('.share-btn');
+  if (shareButtons && shareButtons.length) {
+    shareButtons.forEach((btn) => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const shareData = {
+          title: 'Kairo Signs',
+          text: 'Kairo Sign transforms your brand with custom signage. Discover all the services we offer to help your company stand out and attract more customers.',
+          url: window.location.href,
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            return;
+          } catch (err) {
+            // user cancelled or error; fall through to clipboard fallback
+            console.warn('share failed or cancelled', err);
+          }
+        }
+
+        // Fallback: copy URL to clipboard and notify user
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          // small user feedback; prefer a non-blocking toast in the future
+          alert(
+            'Enlace copiado al portapapeles. Pega y comparte donde quieras.'
+          );
+        } catch (err) {
+          // last resort: open native share via mailto as a helper
+          console.warn('clipboard write failed', err);
+        }
+      });
+    });
+  }
+</script>
